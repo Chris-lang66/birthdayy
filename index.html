@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, Teytey — Certified Chaotic Website</title>
+<meta name="description" content="A chaotic, meme-heavy birthday website made just for Teytey." />
+<style>
+  :root{
+    --bg:#160f2b; --fg:#f7f5ee; --yellow:#ffd93d; --pink:#ff4d8d;
+    --cyan:#4dd0ff; --purple:#8b5cf6; --red:#ef4444; --muted:rgba(255,255,255,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+  body.grandpa{filter:sepia(.9) contrast(.85) brightness(.95);font-family:"Times New Roman",Georgia,serif}
+  body.grandpa *{font-family:"Times New Roman",Georgia,serif !important}
+  button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  h1,h2,h3{line-height:1.05}
+  .container{max-width:900px;margin:0 auto;padding:0 20px}
+  section{padding:80px 20px}
+  .kicker{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--yellow);font-weight:700}
+  .section-title{font-size:clamp(28px,6vw,52px);font-weight:900;margin-top:12px;text-align:center}
+  .section-sub{color:var(--muted);text-align:center;margin-top:10px;font-size:14px}
+  .center{text-align:center}
+
+  /* MARQUEE */
+  .marquee{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.7);border-bottom:2px solid rgba(255,217,61,.4);overflow:hidden;backdrop-filter:blur(6px)}
+  .marquee-track{display:flex;white-space:nowrap;padding:6px 0;color:var(--yellow);font-weight:700;font-size:13px;animation:marquee 22s linear infinite}
+  .marquee-track span{padding:0 24px}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* LANDING */
+  .landing{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.4;z-index:-1}
+  .blob.pink{width:280px;height:280px;background:var(--pink);top:-40px;left:50%;transform:translateX(-50%)}
+  .blob.cyan{width:240px;height:240px;background:var(--cyan);bottom:0;right:20px}
+  .blob.yellow{width:180px;height:180px;background:var(--yellow);bottom:40px;left:10px}
+  .badge{display:inline-block;padding:6px 14px;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--yellow);border:1px solid rgba(255,217,61,.4);background:rgba(255,217,61,.1);border-radius:999px;margin-bottom:16px}
+  .hero-title{font-size:clamp(42px,11vw,110px);font-weight:900}
+  .hero-title .grad{background:linear-gradient(90deg,#ff88b5,#ffd93d,#7fe0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-title .stamp{display:inline-block;background:var(--yellow);color:#111;border:4px solid var(--yellow);padding:4px 18px;border-radius:16px;transform:rotate(-2deg)}
+  .hero-sub{margin-top:22px;max-width:440px;color:rgba(255,255,255,.8)}
+  .enter-btn{margin-top:34px;padding:16px 32px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:#fff;background:#e11d74;border:4px solid var(--yellow);border-radius:999px;box-shadow:0 10px 0 rgba(0,0,0,.4);transition:.15s}
+  .enter-btn:hover{transform:translateY(-2px)}
+  .enter-btn:active{transform:translateY(2px);box-shadow:none}
+  .tiny{font-size:12px;color:rgba(255,255,255,.4);margin-top:36px;max-width:340px}
+  .tiny .tip{border-bottom:1px dotted currentColor;cursor:help}
+
+  /* DATABASE */
+  .db{max-width:640px;margin:36px auto 0;border:2px solid rgba(255,217,61,.4);background:rgba(0,0,0,.5);border-radius:24px;overflow:hidden;box-shadow:0 0 40px rgba(255,200,0,.15)}
+  .db-head{display:flex;justify-content:space-between;padding:12px 20px;background:rgba(255,217,61,.1);border-bottom:1px solid rgba(255,217,61,.3);color:var(--yellow);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  .live{animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  .row{display:flex;justify-content:space-between;padding:12px 20px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;gap:12px}
+  .row:first-child{border-top:none}
+  .row dt{color:rgba(255,255,255,.5);font-size:11px;text-transform:uppercase;letter-spacing:.15em}
+  .row dd{font-family:ui-monospace,monospace;text-align:right;color:rgba(255,255,255,.9)}
+  .row.highlight dd{color:var(--yellow);font-weight:700}
+  .db-warn{background:rgba(239,68,68,.1);border-top:2px solid rgba(239,68,68,.6);color:#fca5a5;font-size:11px;text-align:center;padding:14px;font-weight:700;text-transform:uppercase;letter-spacing:.15em}
+  .db-actions{max-width:640px;margin:24px auto 0;text-align:center}
+  .btn-prove{padding:12px 24px;border:2px solid var(--pink);color:#ff9dbf;background:rgba(255,77,141,.2);border-radius:999px;font-weight:700}
+  .btn-prove:hover{background:rgba(255,77,141,.4)}
+
+  /* WAR */
+  .war{background:linear-gradient(to bottom,transparent,rgba(127,29,29,.2),transparent)}
+  .teams{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:720px;margin:36px auto 0}
+  .team{border:4px solid;border-radius:24px;padding:20px;text-align:center}
+  .team.pink{border-color:rgba(255,77,141,.6);background:rgba(255,77,141,.1);color:#ffb3cf;transform:rotate(-2deg)}
+  .team.cyan{border-color:rgba(77,208,255,.6);background:rgba(77,208,255,.1);color:#a8e6ff;transform:rotate(2deg)}
+  .team .emoji{font-size:64px}
+  .team .name{font-size:12px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;margin-top:6px}
+  .team .quote{margin-top:10px;font-weight:700}
+  .meter{max-width:720px;margin:30px auto 0}
+  .meter-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;margin-bottom:6px}
+  .meter-labels .p{color:#ffb3cf}
+  .meter-labels .c{color:#a8e6ff}
+  .bar{position:relative;height:22px;border:2px solid rgba(255,255,255,.2);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.05)}
+  .bar .p{position:absolute;inset:0 auto 0 0;width:8%;background:var(--pink)}
+  .bar .c{position:absolute;inset:0 0 0 auto;width:92%;background:var(--cyan)}
+  .bar .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#000}
+  .chat{max-width:600px;margin:30px auto 0;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:80%;padding:8px 14px;border-radius:16px;font-size:14px}
+  .msg .who{font-size:9px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+  .msg.t{align-self:flex-start;background:rgba(255,77,141,.2);color:#ffd0e2;border-bottom-left-radius:0}
+  .msg.g{align-self:flex-end;background:rgba(77,208,255,.2);color:#c4eeff;border-bottom-right-radius:0}
+  .war-btn{margin:30px auto 0;display:block;padding:16px 32px;border:4px solid var(--red);background:#dc2626;color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.1em;border-radius:999px;box-shadow:0 10px 0 rgba(0,0,0,.4)}
+  .war-btn:active{transform:translateY(2px);box-shadow:none}
+  .score{text-align:center;margin-top:24px;font-size:14px;color:rgba(255,255,255,.6)}
+
+  /* INTERESTS */
+  .cards{display:grid;gap:18px;max-width:960px;margin:36px auto 0}
+  @media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{border:2px solid;border-radius:24px;padding:22px}
+  .card.food{border-color:rgba(255,171,64,.4);background:linear-gradient(135deg,rgba(255,140,0,.1),rgba(239,68,68,.1))}
+  .card.music{border-color:rgba(168,85,247,.4);background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(255,77,141,.1))}
+  .card.clark{border-color:rgba(96,165,250,.5);background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(220,38,38,.2))}
+  .card .em{font-size:44px}
+  .card h3{font-size:22px;font-weight:900;margin-top:10px}
+  .card p{font-size:14px;color:rgba(255,255,255,.7);margin-top:6px}
+  .stat{margin-top:18px;padding:12px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);border-radius:12px;font-size:12px}
+  .stat .label{color:#ffb066;text-transform:uppercase;letter-spacing:.15em;font-size:10px}
+  .stat .num{font-size:30px;font-weight:900;color:var(--yellow);margin-top:4px;cursor:pointer}
+  .stat .hint{font-size:10px;color:rgba(255,255,255,.4);margin-top:4px}
+  .player{margin-top:18px;padding:14px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.5);border-radius:16px}
+  .player-row{display:flex;align-items:center;gap:10px}
+  .play-btn{width:44px;height:44px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+  .bars{display:flex;gap:3px;align-items:end;height:24px;margin-top:12px}
+  .bars span{flex:1;background:#ff8fb5;border-radius:2px;animation:wiggle .5s ease-in-out infinite}
+  @keyframes wiggle{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .clark-stats{margin-top:18px;padding:14px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.4);border-radius:12px;font-size:14px}
+  .clark-stats .r{display:flex;justify-content:space-between;padding:4px 0}
+  .btn-open{margin-top:16px;width:100%;padding:10px;border:2px solid #93c5fd;background:rgba(59,130,246,.2);color:#dbeafe;border-radius:999px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;font-size:12px}
+
+  /* EASTER EGGS */
+  .eggs{display:grid;gap:12px;max-width:720px;margin:0 auto}
+  @media(min-width:640px){.eggs{grid-template-columns:1fr 1fr}}
+  .egg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px}
+  .egg .l{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+  .egg .l .em{font-size:24px}
+  .egg button{padding:6px 14px;border:1px solid rgba(255,217,61,.6);background:rgba(255,217,61,.1);color:#fff2a8;border-radius:999px;font-weight:700;font-size:12px}
+  .egg button:hover{background:rgba(255,217,61,.2)}
+
+  /* SERIOUS */
+  .serious{background:linear-gradient(to bottom,transparent,rgba(139,92,246,.15),transparent)}
+  .letter{max-width:640px;margin:0 auto;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border-radius:24px;padding:32px;text-align:center}
+  .letter h2{font-size:clamp(24px,5vw,36px);font-weight:900;margin-top:10px}
+  .letter .body{max-width:520px;margin:24px auto 0;text-align:left;line-height:1.6;color:rgba(255,255,255,.85);display:flex;flex-direction:column;gap:14px}
+  .letter .body .end{text-align:center;color:var(--yellow);font-weight:700}
+  .final-btn{margin-top:28px;padding:16px 30px;border:4px solid var(--yellow);background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;border-radius:999px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;box-shadow:0 10px 0 rgba(0,0,0,.4)}
+  .final-btn:active{transform:translateY(2px);box-shadow:none}
+
+  /* FINAL */
+  .final{position:fixed;inset:0;z-index:130;background:#000;padding:20px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .final.open{display:flex}
+  .breaking{position:absolute;top:0;left:0;right:0;background:#b91c1c;border-bottom:4px solid #dc2626;padding:8px}
+  .breaking p{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5em;color:#fff;animation:pulse 1s infinite}
+  .final .k{font-size:11px;text-transform:uppercase;letter-spacing:.4em;color:var(--yellow)}
+  .final h2{font-size:clamp(60px,15vw,150px);font-weight:900;line-height:.9;margin-top:12px}
+  .final .y{color:var(--yellow)}
+  .final .goat{display:inline-block;background:var(--yellow);color:#000;border:4px solid var(--yellow);padding:6px 24px;border-radius:20px;margin-top:8px}
+  .final .thanks{margin-top:36px;font-size:13px;color:rgba(255,255,255,.7);max-width:380px}
+  .final .hb{margin-top:12px;color:#ff9dbf;font-weight:700}
+  .final .close{margin-top:28px;padding:8px 20px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:13px;color:rgba(255,255,255,.8)}
+
+  /* MODAL */
+  .modal-bg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{max-width:420px;width:100%;background:#1a1330;border:4px solid var(--yellow);border-radius:24px;padding:28px;text-align:center;box-shadow:0 0 60px rgba(255,200,0,.4);animation:zoomIn .5s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes zoomIn{from{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.2) rotate(4deg);opacity:1}to{transform:scale(1) rotate(0)}}
+  .modal .em{font-size:56px}
+  .modal .t{font-size:22px;font-weight:900;color:var(--yellow);margin-top:10px}
+  .modal .p{font-size:14px;color:rgba(255,255,255,.7);margin-top:8px}
+  .modal .pink{color:var(--pink)}
+  .modal-btn{margin-top:18px;padding:10px 22px;background:var(--yellow);color:#000;font-weight:700;border-radius:999px}
+  .modal-btn.ghost{background:transparent;border:2px solid var(--yellow);color:var(--yellow)}
+
+  /* SYSTEM OVERLAY */
+  .system{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;pointer-events:none}
+  .system.on{display:flex;animation:flash .15s linear 6}
+  @keyframes flash{50%{opacity:.2}}
+  .system .box{border:4px solid var(--red);background:rgba(0,0,0,.8);padding:24px 32px;text-align:center;border-radius:16px}
+  .system .box .k{font-size:11px;letter-spacing:.3em;color:#fca5a5}
+  .system .box .a{font-size:38px;font-weight:900;color:#fff;animation:glitch .8s infinite}
+  @keyframes glitch{
+    0%{transform:translate(0);text-shadow:2px 0 #ff00c8,-2px 0 #00fff9}
+    25%{transform:translate(-2px,2px);text-shadow:-2px 0 #ff00c8,2px 0 #00fff9}
+    50%{transform:translate(2px,-2px);text-shadow:2px 2px #ff00c8,-2px -2px #00fff9}
+    75%{transform:translate(-2px,-2px);text-shadow:-2px 2px #ff00c8,2px -2px #00fff9}
+    100%{transform:translate(0);text-shadow:2px 0 #ff00c8,-2px 0 #00fff9}
+  }
+  .glitch{animation:glitch .8s infinite;display:inline-block}
+
+  /* WAR ANIM */
+  .war-anim{position:fixed;inset:0;z-index:115;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+  .war-anim.on{display:flex}
+  .war-anim .txt{font-size:clamp(60px,15vw,140px);font-weight:900;animation:zoomIn .6s cubic-bezier(.2,.9,.3,1.2)}
+  .war-anim .txt.child{color:#ff88b5}
+  .war-anim .txt.grandpa{color:#a8e6ff}
+  .war-anim .txt.end{font-size:clamp(30px,8vw,72px);color:var(--yellow);animation:glitch .8s infinite}
+
+  /* CONFETTI */
+  .confetti{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden;display:none}
+  .confetti.on{display:block}
+  .confetti span{position:absolute;top:-10vh;animation:floatUp 3.5s linear forwards}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(120vh) rotate(720deg);opacity:0}}
+
+  /* SHAKE */
+  .shake{animation:shake .6s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes shake{
+    10%{transform:translate(-6px,4px) rotate(-1deg)}
+    20%{transform:translate(6px,-4px) rotate(1deg)}
+    30%{transform:translate(-8px,-2px) rotate(-1.5deg)}
+    40%{transform:translate(8px,2px) rotate(1.5deg)}
+    50%{transform:translate(-4px,6px) rotate(-.5deg)}
+    60%{transform:translate(4px,-6px) rotate(.5deg)}
+    70%{transform:translate(-6px,0) rotate(-1deg)}
+    80%{transform:translate(6px,0) rotate(1deg)}
+    90%{transform:translate(-2px,2px)}
+  }
+
+  /* LOADING */
+  .loader{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:200;text-align:center;padding:20px}
+  .loader .em{font-size:56px;animation:wiggle .8s ease-in-out infinite}
+  .loader p{color:var(--yellow);font-weight:700}
+  .loader .bar-out{width:250px;height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+  .loader .bar-in{width:50%;height:100%;background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));animation:marquee 1.2s linear infinite}
+
+  footer{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:26px;font-size:11px;color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="em">🎂</div>
+  <p id="loaderMsg">Loading Teytey's birthday...</p>
+  <div class="bar-out"><div class="bar-in"></div></div>
+</div>
+
+<div class="confetti" id="confetti"></div>
+<div class="system" id="system"><div class="box"><p class="k">/// SYSTEM ///</p><p class="a">ACTIVATED</p></div></div>
+<div class="war-anim" id="warAnim"><span class="txt" id="warTxt"></span></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<div class="final" id="final">
+  <div class="breaking"><p>🚨 Breaking News · Breaking News · Breaking News 🚨</p></div>
+  <p class="k">The Final Message</p>
+  <h2 class="glitch">BTW</h2>
+  <h2 class="y">RONALDO</h2>
+  <h2>IS THE</h2>
+  <h2><span class="goat">GOAT 🐐</span></h2>
+  <p class="thanks">Thank you for attending this completely unnecessary birthday presentation.</p>
+  <p class="hb">Happy Birthday, Teytey ❤️</p>
+  <button class="close" onclick="document.getElementById('final').classList.remove('open')">Close (regretfully)</button>
+</div>
+
+<div id="app">
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>🚨 BREAKING: TEYTEY IS ONE YEAR OLDER 🚨</span>
+      <span>👶 CHILD DETECTED 👶</span>
+      <span>🎂 CERTIFIED BIRTHDAY WEBSITE™ 🎂</span>
+      <span>👴 GRANDPA APPROVED 👴</span>
+      <span>🍔 FOOD LOADING… 🍔</span>
+      <span>🦸 CLARK KENT IS WATCHING 🦸</span>
+      <span>🚨 BREAKING: TEYTEY IS ONE YEAR OLDER 🚨</span>
+      <span>👶 CHILD DETECTED 👶</span>
+      <span>🎂 CERTIFIED BIRTHDAY WEBSITE™ 🎂</span>
+      <span>👴 GRANDPA APPROVED 👴</span>
+      <span>🍔 FOOD LOADING… 🍔</span>
+      <span>🦸 CLARK KENT IS WATCHING 🦸</span>
+    </div>
+  </div>
+
+  <section class="landing">
+    <div class="blob pink"></div><div class="blob cyan"></div><div class="blob yellow"></div>
+    <span class="badge">Top secret · classified · possibly illegal</span>
+    <h1 class="hero-title">
+      <span class="glitch">HAPPY</span><br />
+      <span class="grad">BIRTHDAY,</span><br />
+      <span class="stamp">TEYTEY.</span>
+    </h1>
+    <p class="hero-sub">Yes. I actually made you a whole website.<br />Please appreciate the effort before I regret it.</p>
+    <button class="enter-btn" onclick="enterSite()">Enter at your own risk</button>
+    <p class="tiny">This website has been scientifically proven to contain approximately
+      <span class="tip" title="Peer-reviewed by 3 grandpas and 1 cat.">0% normal behavior</span>.
+    </p>
+  </section>
+
+  <section id="database">
+    <p class="kicker center">// FILE 001</p>
+    <h2 class="section-title">THE TEYTEY DATABASE™</h2>
+    <p class="section-sub">Access granted. For now.</p>
+
+    <div class="db">
+      <div class="db-head"><span>Subject Profile</span><span class="live">● LIVE</span></div>
+      <dl>
+        <div class="row"><dt>Name</dt><dd>Teytey</dd></div>
+        <div class="row"><dt>Status</dt><dd>Still a child, apparently</dd></div>
+        <div class="row highlight"><dt>Threat Level</dt><dd>Unnecessarily high</dd></div>
+        <div class="row"><dt>Personality</dt><dd>Challenger</dd></div>
+        <div class="row"><dt>Favorite Activities</dt><dd>Eating, listening to music, existing dramatically</dd></div>
+        <div class="row"><dt>Favorite Character</dt><dd>Clark Kent from Smallville</dd></div>
+        <div class="row"><dt>Known Weakness</dt><dd>Unknown 🕵️</dd></div>
+        <div class="row highlight"><dt>Current Age</dt><dd>[CLASSIFIED]</dd></div>
+        <div class="row"><dt>Classification</dt><dd>Professional Child™</dd></div>
+      </dl>
+      <div class="db-warn">⚠ WARNING: Subject Teytey has repeatedly denied being a child. Evidence suggests otherwise.</div>
+    </div>
+
+    <div class="db-actions">
+      <button class="btn-prove" onclick="showObjection()">PROVE I'M NOT A CHILD</button>
+    </div>
+  </section>
+
+  <section class="war">
+    <p class="kicker center">// HISTORICAL DOCUMENT</p>
+    <h2 class="section-title">THE ETERNAL WAR:<br />CHILD VS. GRANDPA</h2>
+    <p class="section-sub">A conflict so ancient, historians refuse to write about it.</p>
+
+    <div class="teams">
+      <div class="team pink">
+        <div class="emoji">👶</div><p class="name">TEAM TEYTEY</p><p class="quote">"I'm NOT a child."</p>
+      </div>
+      <div class="team cyan">
+        <div class="emoji">👴</div><p class="name">TEAM GRANDPA</p><p class="quote">"Yes you are."</p>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="meter-labels"><span class="p">Teytey</span><span class="c">Grandpa</span></div>
+      <div class="bar"><div class="p"></div><div class="c"></div><div class="label">GRANDPA WINNING (as always)</div></div>
+    </div>
+
+    <div class="chat">
+      <div class="msg t"><p class="who">Teytey</p><p>I'm not a child.</p></div>
+      <div class="msg g"><p class="who">Grandpa</p><p>Sure, little one.</p></div>
+      <div class="msg t"><p class="who">Teytey</p><p>GRANDPA.</p></div>
+      <div class="msg g"><p class="who">Grandpa</p><p>Exactly.</p></div>
+    </div>
+
+    <button class="war-btn" onclick="startWar()">🚨 Start the War 🚨</button>
+    <p class="score">Current score:<br /><strong style="color:#ffb3cf">Teytey: 0</strong> · <strong style="color:#a8e6ff">Grandpa: Somehow still winning</strong></p>
+  </section>
+
+  <section>
+    <p class="kicker center">// FIELD RESEARCH</p>
+    <h2 class="section-title">THINGS TEYTEY APPARENTLY<br />CANNOT LIVE WITHOUT</h2>
+    <p class="section-sub">Extensive study conducted over approximately… idk, some months.</p>
+
+    <div class="cards">
+      <div class="card food">
+        <div class="em">🍔</div>
+        <h3>Food.</h3>
+        <p>No further explanation is necessary.</p>
+        <div class="stat">
+          <p class="label">Estimated % of thoughts involving food</p>
+          <p class="num" id="foodPct" onclick="bumpFood()">73%</p>
+          <p class="hint">(tap the number to make it worse)</p>
+        </div>
+      </div>
+
+      <div class="card music">
+        <div class="em">🎵</div>
+        <h3>Music.</h3>
+        <p>Because apparently silence is illegal.</p>
+        <div class="player">
+          <div class="player-row">
+            <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+            <div>
+              <p style="font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.5)">Now (not) playing</p>
+              <p style="font-size:14px;font-weight:700">teytey_official_soundtrack.mp3</p>
+            </div>
+          </div>
+          <div id="playerInfo" style="display:none;margin-top:12px;font-size:14px;color:rgba(255,255,255,.8)">
+            <p>🚫 Unfortunately, I cannot provide the soundtrack to your life.</p>
+            <p style="color:var(--yellow);margin-top:6px">Please imagine something cool playing right now.</p>
+            <div class="bars" id="bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card clark">
+        <p style="font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#93c5fd">Museum Exhibit · Wing 7</p>
+        <h3>THE CLARK KENT DEPARTMENT 🦸</h3>
+        <p>Some people have hobbies.<br />Teytey has Clark Kent / Chris.</p>
+        <div class="clark-stats">
+          <div class="r"><span style="color:rgba(255,255,255,.7)">Clark Kent Appreciation</span><span style="font-weight:900;color:#93c5fd">1000%</span></div>
+          <div class="r"><span style="color:rgba(255,255,255,.7)">CHRIS Appreciation</span><span style="font-weight:900;color:#fca5a5" class="live">10000%</span></div>
+        </div>
+        <button class="btn-open" onclick="clarkModal(0)">I need to know why</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="eggs">
+      <div class="egg"><div class="l"><span class="em">🧠</span><p>Teytey Personality Test</p></div><button onclick="personality()">Take the test</button></div>
+      <div class="egg"><div class="l"><span class="em" id="dontEm">🛑</span><p id="dontTitle">DO NOT CLICK</p></div><button id="dontBtn" onclick="dontClick()">Click me</button></div>
+      <div class="egg"><div class="l"><span class="em">👴</span><p>Secret Grandpa Mode</p></div><button id="grandpaBtn" onclick="toggleGrandpa()">Activate</button></div>
+      <div class="egg"><div class="l"><span class="em">🐐</span><p>Hidden File</p></div><button onclick="hiddenFile()">Open (do not tell anyone)</button></div>
+    </div>
+  </section>
+
+  <section class="serious">
+    <div class="letter">
+      <p class="kicker">/// warning: emotions incoming ///</p>
+      <h2>OKAY, FINE. ONE SERIOUS MOMENT.</h2>
+      <div class="body">
+        <p>I honestly don't know why I decided to make you an entire website for your birthday.</p>
+        <p>I could've just said "happy birthday" like a normal person, but apparently I had nothing better to do.</p>
+        <p>You've somehow managed to survive another year while learning the difficult language that is French. Luckily, you have the best French teacher in the world, so I guess there's still hope for you</p>
+        <p>T'exicte pas trop, c'est sûrement le truc le plus gentil que tu vas recevoir de Papi.</p>
+        <p>I just lost 15min of my time to do this tabarnak!</p>
+        <p class="end">Anyway, Happy birthday<br> Teytey </br></p>
+      </div>
+      <button class="final-btn" onclick="openFinal()">📩 Open the Final Message</button>
+    </div>
+  </section>
+
+  <footer>Made with 0% seriousness · Certified Birthday Website™</footer>
+</div>
+
+<script>
+/* ---------- LOADER ---------- */
+setTimeout(()=>document.getElementById('loaderMsg').textContent="Still loading... she's probably eating.",1500);
+setTimeout(()=>document.getElementById('loader').style.display='none',3200);
+
+/* ---------- CONFETTI / SHAKE / SYSTEM ---------- */
+const EMOJIS=["🎉","🎂","🍕","🍔","🦸","👶","👴","⚽","🎵","💀","✨","🚨","🧃","🔥"];
+function burst(){
+  const c=document.getElementById('confetti');
+  c.innerHTML='';c.classList.add('on');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('span');
+    s.textContent=EMOJIS[i%EMOJIS.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(18+Math.random()*24)+'px';
+    s.style.animationDelay=(Math.random()*.6)+'s';
+    s.style.animationDuration=(2.5+Math.random()*2)+'s';
+    c.appendChild(s);
+  }
+  const app=document.getElementById('app');
+  app.classList.add('shake');
+  const sys=document.getElementById('system');
+  sys.classList.add('on');
+  setTimeout(()=>app.classList.remove('shake'),700);
+  setTimeout(()=>sys.classList.remove('on'),1800);
+  setTimeout(()=>c.classList.remove('on'),4500);
+}
+
+/* ---------- MODAL ---------- */
+function openModal(html){
+  document.getElementById('modal').innerHTML=html;
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('open')}
+document.getElementById('modalBg').addEventListener('click',e=>{
+  if(e.target.id==='modalBg')closeModal();
+});
+
+/* ---------- ACTIONS ---------- */
+function enterSite(){
+  burst();
+  setTimeout(()=>document.getElementById('database').scrollIntoView({behavior:'smooth'}),900);
+}
+
+function showObjection(){
+  openModal(`
+    <p class="em">🧑‍⚖️</p>
+    <p class="t">OBJECTION DENIED.</p>
+    <p class="p">You are still a child.</p>
+    <button class="modal-btn ghost" onclick="appeal()">Appeal the decision</button>
+  `);
+}
+function appeal(){
+  openModal(`
+    <p class="em">👴👵👴👵</p>
+    <p class="t">APPEAL REVIEWED</p>
+    <p class="p">Your appeal has been reviewed by the International Council of Grandparents.</p>
+    <p class="t pink" style="margin-top:12px">The verdict remains: CHILD.</p>
+    <button class="modal-btn" onclick="closeModal()">Accept my fate</button>
+  `);
+}
+
+function startWar(){
+  const el=document.getElementById('warAnim');
+  const txt=document.getElementById('warTxt');
+  el.classList.add('on');
+  txt.className='txt child';txt.textContent='CHILD';
+  setTimeout(()=>{txt.className='txt grandpa';txt.textContent='GRANDPA'},500);
+  setTimeout(()=>{txt.className='txt end';txt.textContent='THE WAR WILL NEVER END.'},1100);
+  setTimeout(()=>el.classList.remove('on'),3000);
+}
+
+/* ---------- FOOD ---------- */
+let foodPct=73;
+function bumpFood(){
+  foodPct=Math.min(99,foodPct+1);
+  document.getElementById('foodPct').textContent=foodPct+'%';
+}
+
+/* ---------- MUSIC ---------- */
+let playing=false;
+function togglePlay(){
+  playing=!playing;
+  document.getElementById('playBtn').textContent=playing?'❚❚':'▶';
+  const info=document.getElementById('playerInfo');
+  info.style.display=playing?'block':'none';
+  if(playing){
+    const bars=document.getElementById('bars');
+    bars.innerHTML='';
+    for(let i=0;i<18;i++){
+      const s=document.createElement('span');
+      s.style.animationDuration=(.4+(i%5)*.1)+'s';
+      bars.appendChild(s);
+    }
+  }
+}
+
+/* ---------- CLARK ---------- */
+function clarkModal(step){
+  if(step===0){
+    openModal(`
+      <p class="em">🦸</p>
+      <p class="t">No one knows.</p>
+      <button class="modal-btn ghost" onclick="clarkModal(1)">Ask again</button>
+    `);
+  }else{
+    openModal(`
+      <p class="em">🦸</p>
+      <p class="t pink">Not even science.</p>
+      <button class="modal-btn" onclick="closeModal()">Accept the mystery</button>
+    `);
+  }
+}
+
+/* ---------- EGGS ---------- */
+function personality(){
+  openModal(`
+    <p class="em">🧠</p>
+    <p class="p" style="text-transform:uppercase;letter-spacing:.2em;font-size:11px">Analyzing 0 personality traits…</p>
+    <p class="t">Result: Still a child.</p>
+    <button class="modal-btn" onclick="closeModal()">😒 Fine.</button>
+  `);
+}
+
+let dontCount=0;
+function dontClick(){
+  dontCount++;
+  document.getElementById('dontTitle').textContent = dontCount===0?'DO NOT CLICK':'Why did you click it?';
+  document.getElementById('dontEm').textContent = '🤨';
+  document.getElementById('dontBtn').textContent='Click again?';
+  if(dontCount>=3){
+    openModal(`
+      <p class="em">😤</p>
+      <p class="t">Okay you win. Grandpa is proud.</p>
+      <button class="modal-btn" onclick="closeModal()">Leave</button>
+    `);
+  }
+}
+
+let grandpa=false;
+function toggleGrandpa(){
+  grandpa=!grandpa;
+  document.body.classList.toggle('grandpa',grandpa);
+  document.getElementById('grandpaBtn').textContent=grandpa?'Deactivate (thank god)':'Activate';
+}
+
+function hiddenFile(){
+  openModal(`
+    <p class="em">🐐</p>
+    <p class="p" style="text-transform:uppercase;letter-spacing:.2em;font-size:11px">File 007 · redacted</p>
+    <p class="t" style="color:#fff">Nothing here.</p>
+    <p class="p">Definitely not a hint about a certain footballer.</p>
+    <button class="modal-btn" onclick="closeModal()">Suspicious.</button>
+  `);
+}
+
+/* ---------- FINAL ---------- */
+function openFinal(){
+  burst();
+  setTimeout(()=>document.getElementById('final').classList.add('open'),400);
+}
+</script>
+</body>
+</html>
